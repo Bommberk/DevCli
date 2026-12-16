@@ -19,6 +19,15 @@ class CreateService
                 var patchnotes = new Patchnotes(Program.Args);
                 await patchnotes.CreateAsync();
                 break;
+            case "changelog":
+                if(Program.Args == null)
+                {
+                    ConsoleError("No arguments provided for Changelog creation.");
+                    return;
+                }
+                var changelog = new Changelog(Program.Args);
+                await changelog.CreateAsync();
+                break;
             default:
                 ConsoleWarning($"Unknown create target: {Name}");
                 break;

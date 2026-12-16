@@ -16,7 +16,7 @@ class Program
         }
         else
         {
-            Console.WriteLine("DevCli - A CLI tool for developers");
+            ShowHelp();
         }
     }
 
@@ -24,6 +24,11 @@ class Program
     {
         switch(args[0])
         {
+            case "help":
+            case "-h":
+            case "--help":
+                ShowHelp();
+                break;
             case "create":
                 var createService = new CreateService();
                 createService.Name = args.Length > 1 ? args[1] : "";
@@ -41,5 +46,32 @@ class Program
                 Console.WriteLine($"Unknown command: {args[0]}");
                 break;
         }
+    }
+
+    static void ShowHelp()
+    {
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("DevCli - A CLI tool for developers which handles the paperwork");
+        Console.ResetColor();
+        Console.WriteLine("""
+            Commands:
+              create <patchnotes|changelog> [--repo <path>] [-v|--version <version>]
+                Required: target (patchnotes or changelog)
+                Optional: --repo <path> (defaults to the current directory)
+                          -v, --version <version>
+
+              gitcommit [--repo <path>] [--stage-all]
+                Required: none (commits staged changes)
+                Optional: --repo <path> (defaults to the current directory)
+                          --stage-all (stage all changes before committing)
+
+              gitpush [--repo <path>] [--stage-all]
+                Required: none
+                Optional: --repo <path> (defaults to the current directory)
+                          --stage-all (stage all changes before committing and pushing)
+
+              help, -h, --help
+                Show this help.
+            """);
     }
 }
