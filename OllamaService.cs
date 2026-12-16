@@ -17,7 +17,7 @@ public class OllamaService
     {
         var fullPrompt = string.IsNullOrWhiteSpace(input)
             ? prompt
-            : $"{prompt}\n\n{input}";
+            : $"{prompt}\n\n additional Information: {input}";
 
         ConsoleWarning($"full Prompt length: {fullPrompt.Length}");
 
