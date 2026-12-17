@@ -6,9 +6,9 @@ using DevCli.Service;
 class Changelog
 {
     public string? repository { get; set; }
-    private string diff = @"
-        Use following information to create the Changelog (this is data from a git diff):
-    ";
+    private string diff = @"";
+    private string releaseInfo = @"";
+    private bool releaseInfoAvailable;
     private string? version = null;
 
     private string fullPrompt;
@@ -20,9 +20,12 @@ class Changelog
         SetVersion(args);
         // Create diff with git
         CreateDiffWithGit();
+        // Create info with release-info.yml
+        releaseInfoAvailable = CreateInfo();
         // Update prompt with markdown template
-        string promtMarkdown = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "changelog-prompt.md"));
-        fullPrompt = promtMarkdown + "\n" + diff;
+        string promptMarkdown = File.ReadAllText(
+            Path.Combine(AppContext.BaseDirectory, "functions", "changelog", "changelog-prompt.md"));
+        fullPrompt = promptMarkdown + "\n" + releaseInfo + "\n" + diff;
     }
 
     private void SetRepoPath(string[] args)
@@ -144,11 +147,34 @@ class Changelog
         diff = diff + "\n" + File.ReadAllText(Path.Combine(repository, "diff.txt"));
     }
 
+    private bool CreateInfo()
+    {
+        if (repository == null)
+        {
+            return false;
+        }
+
+        string releaseInfoPath = Path.Combine(repository!, "release-info.yml");
+        if (File.Exists(releaseInfoPath))
+        {
+            releaseInfo = File.ReadAllText(releaseInfoPath);
+            return true;
+        }
+
+        ConsoleError("release-info.yml not found.");
+        return false;
+    }
+
     public async Task CreateAsync()
     {
         if (repository == null)
         {
             ConsoleError("Cannot create Changelog without a valid repository.");
+            return;
+        }
+
+        if (!releaseInfoAvailable)
+        {
             return;
         }
 

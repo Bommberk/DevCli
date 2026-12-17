@@ -2,4 +2,4 @@ bin
 obj
 .vscode
 diff.txt
-ollama_raw_response.json
+functions/ollama/ollama_raw_response.json

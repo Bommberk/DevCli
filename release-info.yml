@@ -1,0 +1,23 @@
+main-info:
+    app_name: devCli
+    version: 1.0.0
+    previous_version: 0.9.0
+    release_date: 2026-12-17
+    release_type: major
+    language: de
+
+additional-information:
+
+github:
+    repository: https://github.com/username/devCli
+    issues: https://github.com/username/devCli/issues
+    closed_issues: []
+    merged_pull_requests: []
+    contributors: []
+
+breaking_changes:
+
+known_issues: 
+
+system_requirements:
+    - "Windows 10 oder neuer"
