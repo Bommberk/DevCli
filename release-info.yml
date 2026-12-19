@@ -11,9 +11,7 @@ additional-information:
 github:
     repository: https://github.com/username/devCli
     issues: https://github.com/username/devCli/issues
-    closed_issues: [
-        "#115 bug fix headline",
-    ]
+    closed_issues: []
     merged_pull_requests: []
     contributors: []
 
