@@ -21,7 +21,7 @@ class Patchnotes
         // Create diff with git
         CreateDiffWithGit();
         // Update prompt with markdown template
-        string promtMarkdown = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "patchnotes-prompt.md"));
+        string promtMarkdown = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "functions","patchnotes","patchnotes-prompt.md"));
         fullPrompt = promtMarkdown + "\n" + diff;
     }
 
@@ -174,7 +174,7 @@ class Patchnotes
         string antwort = await ollamaService.GenerateAsync(fullPrompt);
         // Console.WriteLine($"Ollama response: {antwort}");
         File.WriteAllText(
-            Path.Combine(repository!, "patchnotes.md"),
+            Path.Combine(repository!,"patchnotes.md"),
             antwort
         );
     }
