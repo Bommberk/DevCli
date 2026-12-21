@@ -1,6 +1,7 @@
 ﻿namespace DevCli;
 
 using System;
+using DevCli.Functions;
 using DevCli.Service;
 
 class Program
@@ -35,11 +36,11 @@ class Program
                 await createService.CreateAsync();
                 break;
             case "gitcommit":
-                var gitCommitService = new GitCommitService();
+                var gitCommitService = new GitCommitFunction();
                 await gitCommitService.CommitAsync(args.Skip(1).ToArray());
                 break;
             case "gitpush":
-                var gitPushService = new GitPushService();
+                var gitPushService = new GitPushFunction();
                 await gitPushService.PushAsync(args.Skip(1).ToArray());
                 break;
             default:

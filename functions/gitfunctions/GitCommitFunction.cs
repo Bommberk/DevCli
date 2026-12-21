@@ -1,10 +1,11 @@
+namespace DevCli.Functions;
+
 using System.Diagnostics;
 using DevCli.Service;
 
-namespace DevCli;
-
-class GitCommitService
+class GitCommitFunction
 {
+    GitService gitService = new GitService();
     public async Task<bool> CommitAsync(string[] args)
     {
         string? repository = GetRepositoryPath(args);
@@ -13,7 +14,7 @@ class GitCommitService
             return false;
         }
 
-        var gitStatus = await RunGitAsync(repository, "rev-parse", "--is-inside-work-tree");
+        var gitStatus = await gitService.RunGitAsync(repository, "rev-parse", "--is-inside-work-tree");
         if (gitStatus.ExitCode != 0)
         {
             ConsoleError($"Not a git repository: {repository}");
@@ -22,7 +23,7 @@ class GitCommitService
 
         if (!args.Contains("--no-stage", StringComparer.Ordinal))
         {
-            var addResult = await RunGitAsync(repository, "add", ".");
+            var addResult = await gitService.RunGitAsync(repository, "add", ".");
             if (addResult.ExitCode != 0)
             {
                 ConsoleError(addResult.StandardError);
@@ -30,7 +31,7 @@ class GitCommitService
             }
         }
 
-        var diffResult = await RunGitAsync(repository, "diff", "--cached", "--no-ext-diff", "--");
+        var diffResult = await gitService.RunGitAsync(repository, "diff", "--cached", "--no-ext-diff", "--");
         if (diffResult.ExitCode != 0)
         {
             ConsoleError(diffResult.StandardError);
@@ -57,7 +58,7 @@ class GitCommitService
         }
 
         Console.WriteLine($"Commit message: {message}");
-        var commitResult = await RunGitAsync(repository, "commit", "-m", message);
+        var commitResult = await gitService.RunGitAsync(repository, "commit", "-m", message);
         if (commitResult.ExitCode != 0)
         {
             ConsoleError(commitResult.StandardError);
@@ -94,28 +95,28 @@ class GitCommitService
         return repository;
     }
 
-    private static async Task<(int ExitCode, string StandardOutput, string StandardError)> RunGitAsync(
-        string repository,
-        params string[] arguments)
-    {
-        var startInfo = new ProcessStartInfo
-        {
-            FileName = "git",
-            WorkingDirectory = repository,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            UseShellExecute = false,
-            CreateNoWindow = true
-        };
-        foreach (string argument in arguments)
-        {
-            startInfo.ArgumentList.Add(argument);
-        }
+    // private static async Task<(int ExitCode, string StandardOutput, string StandardError)> RunGitAsync(
+    //     string repository,
+    //     params string[] arguments)
+    // {
+    //     var startInfo = new ProcessStartInfo
+    //     {
+    //         FileName = "git",
+    //         WorkingDirectory = repository,
+    //         RedirectStandardOutput = true,
+    //         RedirectStandardError = true,
+    //         UseShellExecute = false,
+    //         CreateNoWindow = true
+    //     };
+    //     foreach (string argument in arguments)
+    //     {
+    //         startInfo.ArgumentList.Add(argument);
+    //     }
 
-        using var process = Process.Start(startInfo)!;
-        Task<string> standardOutput = process.StandardOutput.ReadToEndAsync();
-        Task<string> standardError = process.StandardError.ReadToEndAsync();
-        await process.WaitForExitAsync();
-        return (process.ExitCode, await standardOutput, await standardError);
-    }
+    //     using var process = Process.Start(startInfo)!;
+    //     Task<string> standardOutput = process.StandardOutput.ReadToEndAsync();
+    //     Task<string> standardError = process.StandardError.ReadToEndAsync();
+    //     await process.WaitForExitAsync();
+    //     return (process.ExitCode, await standardOutput, await standardError);
+    // }
 }

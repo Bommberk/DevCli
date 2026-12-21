@@ -1,4 +1,4 @@
-namespace DevCli;
+namespace DevCli.Functions;
 
 using System.Diagnostics;
 using DevCli.Service;
