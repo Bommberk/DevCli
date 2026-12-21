@@ -177,5 +177,11 @@ class Patchnotes
             Path.Combine(repository!,"patchnotes.md"),
             antwort
         );
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"Patchnotes created successfully at {Path.Combine(repository!,"patchnotes.md")}");
+        Console.ResetColor();
+
+        File.Delete(Path.Combine(repository!,"diff.txt"));
     }
 }

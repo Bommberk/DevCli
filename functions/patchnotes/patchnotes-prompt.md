@@ -1,4 +1,7 @@
-# System & Game Manager – Changelog
+Use following patchnotes for
+
+
+# System & Game Manager – Patchnotes
 
 ### 🛠 Architecture Refactoring
 - **Namespace Cleanup:** Removed the `Krassheiten.` prefix from all namespaces, streamlining to standard scopes like `SystemGameManager.*`.

@@ -20,7 +20,7 @@ class GitCommitService
             return false;
         }
 
-        if (args.Contains("--stage-all", StringComparer.Ordinal))
+        if (!args.Contains("--no-stage", StringComparer.Ordinal))
         {
             var addResult = await RunGitAsync(repository, "add", ".");
             if (addResult.ExitCode != 0)

@@ -60,10 +60,10 @@ class Program
                 Optional: --repo <path> (defaults to the current directory)
                           -v, --version <version>
 
-              gitcommit [--repo <path>] [--stage-all]
+              gitcommit [--repo <path>] [--no-stage]
                 Required: none (commits staged changes)
                 Optional: --repo <path> (defaults to the current directory)
-                          --stage-all (stage all changes before committing)
+                          --no-stage (do not stage changes before committing)
 
               gitpush [--repo <path>] [--stage-all]
                 Required: none

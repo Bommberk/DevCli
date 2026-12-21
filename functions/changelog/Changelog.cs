@@ -203,5 +203,11 @@ class Changelog
             Path.Combine(repository!, "changelog.md"),
             antwort
         );
+        
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"Changelog created successfully at {Path.Combine(repository!,"changelog.md")}");
+        Console.ResetColor();
+
+        File.Delete(Path.Combine(repository!,"diff.txt"));
     }
 }
