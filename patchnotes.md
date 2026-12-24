@@ -1,4 +1,4 @@
-Based on the git diff provided, here are the generated patchnotes for **devCli v1.0.0**.
+Based on the provided git diff and reference patchnotes, here are the generated patchnotes for **devCli v1.0.0**:
 
 ***
 
