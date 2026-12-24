@@ -1,4 +1,5 @@
-Use following Patchnotes as a reference for the latest updates and changes in the system and game manager.
+Here you have an example of how to structure the creation of new patchnotes.
+Use the git diff to identify changes and structure the patchnotes accordingly.
 Please write only the Patchnotes without any additional commentary or explanation.
 
 # System & Game Manager – Patchnotes

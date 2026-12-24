@@ -174,12 +174,12 @@ Beispiel für die gewünschte Darstellung:
 
 ### Import
 
-- [#123](https://example.com/issues/123) Import schlägt bei großen Dateien fehl. [by @maxmustermann]
-- [#124](https://example.com/issues/124) Fehlermeldung bei ungültigen Importdateien korrigieren. [by @janedoe]
+- [#123](https://example.com/issues/123) Import schlägt bei großen Dateien fehl. [by @maxmustermann](https://example.com/maxmustermann)
+- [#124](https://example.com/issues/124) Fehlermeldung bei ungültigen Importdateien korrigieren. [by @janedoe](https://example.com/janedoe)
 
 ### Benutzeroberfläche
 
-- [#125](https://example.com/issues/125) Darstellungsfehler im Einstellungsfenster beheben. [by @janedoe]
+- [#125](https://example.com/issues/125) Darstellungsfehler im Einstellungsfenster beheben. [by @janedoe](https://example.com/janedoe)
 ```
 
 Dabei gelten folgende Regeln:

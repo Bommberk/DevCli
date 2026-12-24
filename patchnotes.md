@@ -1,8 +1,4 @@
-Based on the architecture refactoring, visual improvements, asset updates, technical fixes, and code hygiene changes you provided, here are the structured patchnotes for the **System & Game Manager** update.
-
-***
-
-# 📅 System & Game Manager – Latest Update Notes
+# System & Game Manager – Latest Update Notes
 
 ## 🏗 Architecture Refactoring
 We have overhauled the internal structure to improve maintainability and scalability:
@@ -35,6 +31,3 @@ Stability and performance improvements under the hood:
 A thorough pass to clean up legacy code:
 - Removed unused controllers and outdated dependencies.
 - Consolidated static usings into a single `GlobalUsings.cs` file for a cleaner, more organized project structure.
-
----
-*Thank you for using the updated System & Game Manager! We are continuously refining the experience.*
