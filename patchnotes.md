@@ -1,86 +1,40 @@
-Based on the provided git diff and reference patchnotes, here are the generated patchnotes for **devCli v1.0.0**:
+Based on the architecture refactoring, visual improvements, asset updates, technical fixes, and code hygiene changes you provided, here are the structured patchnotes for the **System & Game Manager** update.
 
 ***
 
-# devCli – Patchnotes v1.0.0
+# 📅 System & Game Manager – Latest Update Notes
 
-### ✨ New Features
+## 🏗 Architecture Refactoring
+We have overhauled the internal structure to improve maintainability and scalability:
+- **Namespace Cleanup:** Removed the `Krassheiten.` prefix from all namespaces, standardizing them under clean scopes like `SystemGameManager.*`.
+- **Module Restructuring:** Core functionalities—including `Database`, `PC Info`, and `Games`—have been moved into dedicated modules within the new `/modules/` directory.
+- **UI Decoupling:** The primary application window logic is now fully encapsulated in the new `/view/MainForm.cs`, effectively separating UI concerns from service layers.
 
-#### Git Integration Commands
-`devCli` has been extended with direct commands to manage Git repositories. Developers can now commit changes and push them directly via the CLI, simplifying the workflow and automating routine tasks.
-*   **Commit:** Commits all or specified changes with an automatically generated message based on the diff analysis.
-*   **Push:** Pushes commits to the remote repository, optionally after staging all changes first.
-*   Both commands support local operation or specify a specific repository path via the `--repo` flag.
+## 🎨 Visual & UX Improvements
+The interface has been refreshed with automatic theming and modern controls:
+- **Automatic Theming Engine:** Implemented `ColorThemes` via `ViewService` to automatically detect and apply system-wide Dark/Light mode settings based on Windows registry preferences.
+- **Smart Controls:**
+  - **`ThemedTabControl`:** Tab pages now dynamically respect current theme colors without manual overrides.
+  - **Dynamic Button States:** Hover and click effects are now handled via helper methods rather than hardcoded hex values.
+- **Layout Redesign:** Introduced a side-bar layout with consistent rounded corners that adapt globally to the active color theme.
+- **Utility Helpers:** Added dynamic logic to lighten or darken colors automatically based on the selected theme.
 
-#### Automated Changelog Creation
-The application can now automatically generate changelogs for new releases. A specialized service analyzes differences between releases and creates structured documentation, significantly reducing manual effort during update releases.
-*   Usage: `devCli create changelog [options]`
-*   The service utilizes the Git diff and metadata (from `release-info.yml`) to generate professional Markdown changelogs.
+## 📦 Asset & Data Handling
+Updates to how assets are managed and where data is stored:
+- **New Icon Set:** Integrated Font Awesome SVG icons into `assets/icons/`, including `grip`, `bars`, and `circle-info`.
+- **Database Migration:** The SQLite database configuration has been relocated from the root `/database/` folder to the new module structure at `/modules/database/systemgamemanager.db`.
+- **EA & Launcher Fixes:** Adjusted file paths for EA Desktop integration and resolved null-handling issues within Launcher data parsing.
 
-#### Enhanced Prompt Engine
-The internal system for processing AI prompts has been overhauled. The application now supports significantly longer context windows for artificial intelligence, enabling more complex requests and improving the quality of generated texts.
+## 🔧 Technical Fixes & Utilities
+Stability and performance improvements under the hood:
+- **Enhanced Error Handling:** Upgraded exception handling routines specifically within `MainForm` loading states (`LoadInfoAsync`) to provide clearer feedback during initialization.
+- **Console Encoding Fix:** Resolved a startup message encoding issue; the status "Audio-Monitoring läuft..." now displays correctly in the console.
+- **Debug Optimization:** Disabled instantiation of `PcInfoController` and `GameAudioController` in debug builds to reduce overhead during info loading.
 
-### 🎨 User Interface
+## 🧹 Code Hygiene & Cleanup
+A thorough pass to clean up legacy code:
+- Removed unused controllers and outdated dependencies.
+- Consolidated static usings into a single `GlobalUsings.cs` file for a cleaner, more organized project structure.
 
-#### Improved Help Output
-The standard help message for the CLI has been redesigned to provide a clear overview of all available commands (`create`, `gitcommit`, `gitpush`, `help`).
-*   **Visual Feedback:** The help text is now color-coded for better readability.
-*   **Structure:** A clear syntax structure shows options (e.g., `--repo`, `-v`) and usage patterns.
-*   **Error Handling:** Incorrect or missing arguments are now reported in a user-friendly manner.
-
-#### Robust Path Handling
-The application has been updated to reliably locate prompt template files regardless of the execution context (e.g., working directory vs. installed service).
-*   **Base Directory:** Switched to `AppContext.BaseDirectory` to ensure assets are loaded securely and correctly from the build output rather than relying solely on the current working directory.
-
-### ⚡ Improvements
-
-#### Consistent Asset Structure
-A behavior was fixed where template Markdown files (`patchnotes-prompt.md`, `changelog-prompt.md`) were not copied or loaded correctly into the output collection.
-*   **Fix:** Updated the project file (`devCli.csproj`) to ensure these files are marked with `<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>` and are reliably available in the build output folder.
-
-#### Optimized Git Operations
-The CLI now handles `gitdiff` operations more gracefully, specifically:
-*   Automatically detecting the newest git tag when no specific version is provided.
-*   Validating that a valid repository path exists before attempting to read diffs or push changes.
-*   Filtering commit messages generated by the AI model to ensure clean text (removing markdown blocks and quotes).
-
-#### Typographical Corrections
-Fixed a typo in the project definition where the asset was named `patchnotes-promt.md` instead of `patchnotes-prompt.md`. This ensures consistent functionality on Linux/macOS systems, which are case-sensitive.
-
-### 🐞 Bug Fixes
-
-#### Inconsistent Asset Loading
-Fixed an issue where template files were missing from the build output or could not be found when executing outside the source directory. By anchoring file paths to the application base directory, we ensure these templates are always present at runtime.
-
-#### Repository Path Validation
-Improved logic for resolving repository paths. The system now reliably resolves full paths using `Path.GetFullPath` and validates directory existence before attempting Git operations, preventing crashes on invalid paths.
-
-### 🧹 Internal
-
-#### Code Restructuring
-The project has been reorganized from a flat structure into the modular `functions/` directory:
-*   **Services Moved:** Service classes (`CreateService`, `GitCommitService`, `GitPushService`, `OllamaService`) have been moved and organized within the `DevCli.Service` namespace.
-*   **New Modules:** A dedicated changelog creation module (`functions/changelog`) has been added, separating concerns from the main patchnotes logic.
-
-#### Token Limit Increase
-The capacity for processing AI prompts was expanded. The input token limit was increased to **65,536 tokens** (from approximately 32,768), allowing for more complex contexts and longer analyses without breaking requests.
-
-### 📌 Usage Examples
-
-**Create a changelog:**
-```bash
-devCli create changelog --repo path/to/repo
-devCli create changelog --repo path/to/repo -v 1.0.0
-```
-
-**Commit and push changes:**
-```bash
-devCli gitcommit --stage-all --repo path/to/repo
-devCli gitpush --repo path/to/repo
-```
-
-**Get help:**
-```bash
-devCli help
-devCli -h
-```
+---
+*Thank you for using the updated System & Game Manager! We are continuously refining the experience.*

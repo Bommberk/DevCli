@@ -1,4 +1,5 @@
 Use following Patchnotes as a reference for the latest updates and changes in the system and game manager.
+Please write only the Patchnotes without any additional commentary or explanation.
 
 # System & Game Manager – Patchnotes
 
