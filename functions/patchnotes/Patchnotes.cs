@@ -10,14 +10,20 @@ class Patchnotes
         Use following information to create the patchnotes (this is data from a git diff):
     ";
     private string? version = null;
+    private bool generateHtml;
 
     private string fullPrompt;
 
     public Patchnotes(string[] args)
     {
         // Set arguments
+        generateHtml = args.Contains("--html");
         SetRepoPath(args);
         SetVersion(args);
+        if (repository != null)
+        {
+            Directory.CreateDirectory(Path.Combine(repository, "release-info"));
+        }
         // Create diff with git
         CreateDiffWithGit();
         // Update prompt with markdown template
@@ -115,7 +121,6 @@ class Patchnotes
             gitNewestTag = version;
         }
 
-        // Create diff file
         ProcessStartInfo gitDiffProcess = new ProcessStartInfo
         {
             FileName = "git",
@@ -136,12 +141,7 @@ class Patchnotes
         }
         gitDiffProcessInstance.WaitForExit();
 
-        File.WriteAllText(
-            Path.Combine(repository, "diff.txt"),
-            gitDiffOutput
-        );
-
-        diff = diff + "\n" + File.ReadAllText(Path.Combine(repository, "diff.txt"));
+        diff += "\n" + gitDiffOutput;
     }
 
     public async Task CreateAsync()
@@ -173,15 +173,20 @@ class Patchnotes
         var ollamaService = new OllamaService();
         string antwort = await ollamaService.GenerateAsync(fullPrompt);
         // Console.WriteLine($"Ollama response: {antwort}");
+        string patchnotesPath = Path.Combine(repository!, "release-info", "patchnotes.md");
         File.WriteAllText(
-            Path.Combine(repository!,"patchnotes.md"),
+            patchnotesPath,
             antwort
         );
+        if (generateHtml)
+        {
+            string htmlPath = new WebsiteService().ConvertMarkdownToHtml(
+                patchnotesPath);
+            Console.WriteLine($"Patchnotes HTML created successfully at {htmlPath}");
+        }
 
         Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine($"Patchnotes created successfully at {Path.Combine(repository!,"patchnotes.md")}");
+        Console.WriteLine($"Patchnotes created successfully at {patchnotesPath}");
         Console.ResetColor();
-
-        File.Delete(Path.Combine(repository!,"diff.txt"));
     }
 }

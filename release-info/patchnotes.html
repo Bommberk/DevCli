@@ -1,0 +1,59 @@
+<h1>devCli – Patchnotes v1.0.0</h1>
+<h3>✨ New Features</h3>
+<ul>
+<li><strong>Git Integration Commands:</strong> Extended <code>devCli</code> with direct commands to manage Git repositories (<code>gitcommit</code>, <code>gitpush</code>). Developers can now commit and push changes directly via the CLI, simplifying workflows and automating routine tasks.</li>
+<li><strong>Automated Changelog Creation:</strong> The application can now automatically generate changelogs for new releases by analyzing Git diffs and metadata, significantly reducing manual effort during updates.</li>
+<li><strong>HTML Output Generation:</strong> Added support for converting generated Markdown files into HTML format via the <code>--html</code> flag, facilitating immediate web deployment or preview of release notes.</li>
+</ul>
+<h3>🏗 Architecture Refactoring</h3>
+<ul>
+<li><strong>Namespace Cleanup:</strong> Removed the <code>Krassheiten.</code> prefix from all namespaces, standardizing them under clean scopes like <code>SystemGameManager.*</code>.</li>
+<li><strong>Module Restructuring:</strong> Moved core functionalities (Database, PC Info, Games) into dedicated modules within the new <code>/modules/</code> directory.</li>
+<li><strong>UI Decoupling:</strong> The primary application window logic is now encapsulated in the new <code>/view/MainForm.cs</code>, separating UI concerns from service layers.</li>
+</ul>
+<h3>🎨 Visual &amp; UX Improvements</h3>
+<ul>
+<li><strong>Automatic Theming Engine:</strong> Implemented <code>ColorThemes</code> via <code>ViewService</code> to automatically detect and apply system-wide Dark/Light mode settings based on Windows registry preferences.</li>
+<li><strong>Smart Controls:</strong>
+<ul>
+<li><strong><code>ThemedTabControl</code>:</strong> Tab pages now dynamically respect current theme colors without manual overrides.</li>
+<li><strong>Dynamic Button States:</strong> Hover and click effects are now handled via helper methods rather than hardcoded hex values.</li>
+</ul>
+</li>
+<li><strong>Layout Redesign:</strong> Introduced a side-bar layout with consistent rounded corners that adapt globally to the active color theme.</li>
+<li><strong>Utility Helpers:</strong> Added dynamic logic to lighten or darken colors automatically based on the selected theme.</li>
+</ul>
+<h3>📦 Asset &amp; Data Handling</h3>
+<ul>
+<li><strong>New Icon Set:</strong> Integrated Font Awesome SVG icons into <code>assets/icons/</code>, including <code>grip</code>, <code>bars</code>, and <code>circle-info</code>.</li>
+<li><strong>Database Migration:</strong> The SQLite database configuration has been relocated from the root <code>/database/</code> folder to the new module structure at <code>/modules/database/systemgamemanager.db</code>.</li>
+<li><strong>EA &amp; Launcher Fixes:</strong> Adjusted file paths for EA Desktop integration and resolved null-handling issues within Launcher data parsing.</li>
+</ul>
+<h3>🔧 Technical Fixes &amp; Utilities</h3>
+<ul>
+<li><strong>Enhanced Error Handling:</strong> Upgraded exception handling routines specifically within <code>MainForm</code> loading states (<code>LoadInfoAsync</code>) to provide clearer feedback during initialization.</li>
+<li><strong>Console Encoding Fix:</strong> Resolved a startup message encoding issue; the status "Audio-Monitoring läuft..." now displays correctly in the console.</li>
+<li><strong>Debug Optimization:</strong> Disabled instantiation of <code>PcInfoController</code> and <code>GameAudioController</code> in debug builds to reduce overhead during info loading.</li>
+</ul>
+<h3>🧹 Code Hygiene &amp; Cleanup</h3>
+<ul>
+<li><strong>Project Refactoring:</strong> Reorganized the project structure into a modular <code>functions/</code> directory, separating concerns for services like Changelog creation from main logic.</li>
+<li><strong>Token Limit Increase:</strong> Expanded capacity for processing AI prompts; input token limit increased to 65,536 tokens, allowing for more complex contexts and longer analyses.</li>
+<li><strong>Dependency Updates:</strong> Added packages <code>HtmlSanitizer</code> and <code>Markdig</code> to enable robust Markdown-to-HTML conversion with XSS protection.</li>
+</ul>
+<h3>🐞 Bug Fixes</h3>
+<ul>
+<li><strong>Inconsistent Asset Loading:</strong> Fixed an issue where template Markdown files were missing from the build output by updating the project file to ensure they are reliably copied to the output folder.</li>
+<li><strong>Repository Path Validation:</strong> Improved logic for resolving repository paths, ensuring directory existence is validated before attempting Git operations to prevent crashes on invalid paths.</li>
+<li><strong>Typographical Corrections:</strong> Fixed a typo in the project definition where an asset was named <code>patchnotes-promt.md</code> instead of <code>patchnotes-prompt.md</code>, ensuring consistent functionality across case-sensitive systems like Linux/macOS.</li>
+</ul>
+<h3>📌 Usage Examples</h3>
+<pre><code class="language-bash"># Create a changelog with HTML output
+devCli create changelog --repo path/to/repo -v 1.0.0 --html
+
+# Commit changes (auto-generates message from diff)
+devCli gitcommit --repo path/to/repo
+
+# Push changes to remote repository
+devCli gitpush --repo path/to/repo
+</code></pre>

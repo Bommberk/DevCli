@@ -13,8 +13,8 @@ Der gewünschte Stil orientiert sich an professionellen Software-Changelogs wie 
 Du erhältst die Informationen in genau dieser Reihenfolge:
 
 1. **Diese Arbeitsanweisung** (`CHANGELOG_PROMPT.md`)
-2. **Release-Metadaten** (`release-info.yml`)
-3. **Git-Diff** (`git-diff.txt`)
+2. **Release-Metadaten** (`release-info/release-info.yml`)
+3. **Git-Diff** (`git diff`)
 
 Verarbeite die Eingaben nach diesen Regeln:
 
@@ -22,7 +22,7 @@ Verarbeite die Eingaben nach diesen Regeln:
 
 Diese Datei legt deine Rolle, Vorgehensweise, Qualitätsregeln und den gewünschten Changelog-Stil fest. Befolge sie während der gesamten Aufgabe.
 
-### Eingabe 2: `release-info.yml`
+### Eingabe 2: `release-info/release-info.yml`
 
 Diese YAML-Datei enthält die projektspezifischen Informationen zum Release. Lies sie vollständig und verwende die darin enthaltenen Angaben als Metadaten und ergänzenden Kontext.
 
@@ -81,7 +81,7 @@ Das Beispiel dient nur zur Erklärung des möglichen Formats. Die tatsächlich �
 - Widersprechen sich YAML und Git-Diff, stelle den Widerspruch nicht eigenmächtig als Tatsache dar. Weise auf die Unstimmigkeit hin und frage nach, wenn sie für die Richtigkeit des Changelogs wichtig ist.
 - Die YAML-Datei liefert Metadaten und Kontext. Sie ersetzt nicht die technische Prüfung des Diffs.
 
-### Eingabe 3: `git-diff.txt`
+### Eingabe 3: Git-Diff
 
 Das Git-Diff enthält die Änderungen zwischen der vorherigen und der neuen Version. Es ist deine einzige technische Quelle für die tatsächlichen Code- und Projektänderungen.
 

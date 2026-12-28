@@ -14,11 +14,11 @@ public class WebsiteService
         ArgumentException.ThrowIfNullOrWhiteSpace(markdownFilePath);
 
         string sourcePath = Path.GetFullPath(markdownFilePath);
-        string outputPath = Path.Combine(Path.GetDirectoryName(sourcePath)!, "changelog.html");
+        string outputPath = Path.ChangeExtension(sourcePath, ".html");
         if (string.Equals(sourcePath, outputPath, OperatingSystem.IsWindows()
             ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))
         {
-            throw new ArgumentException("The Markdown source must not be changelog.html.", nameof(markdownFilePath));
+            throw new ArgumentException("The Markdown source must not have an .html extension.", nameof(markdownFilePath));
         }
 
         string markdown = File.ReadAllText(sourcePath);

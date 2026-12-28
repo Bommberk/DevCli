@@ -56,10 +56,11 @@ class Program
         Console.ResetColor();
         Console.WriteLine("""
             Commands:
-              create <patchnotes|changelog> [--repo <path>] [-v|--version <version>]
+              create <patchnotes|changelog> [--repo <path>] [-v|--version <version>] [--html]
                 Required: target (patchnotes or changelog)
                 Optional: --repo <path> (defaults to the current directory)
                           -v, --version <version>
+                          --html (also convert the generated Markdown file to HTML)
 
               gitcommit [--repo <path>] [--no-stage]
                 Required: none (commits staged changes)

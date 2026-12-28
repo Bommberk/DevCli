@@ -10,17 +10,23 @@ class Changelog
     private string releaseInfo = @"";
     private bool releaseInfoAvailable;
     private string? version = null;
+    private bool generateHtml;
 
     private string fullPrompt;
 
     public Changelog(string[] args)
     {
         // Set arguments
+        generateHtml = args.Contains("--html");
         SetRepoPath(args);
         SetVersion(args);
+        if (repository != null)
+        {
+            Directory.CreateDirectory(Path.Combine(repository, "release-info"));
+        }
         // Create diff with git
         CreateDiffWithGit();
-        // Create info with release-info.yml
+        // Create info with release-info/release-info.yml
         releaseInfoAvailable = CreateInfo();
         // Update prompt with markdown template
         string promptMarkdown = File.ReadAllText(
@@ -118,7 +124,6 @@ class Changelog
             gitNewestTag = version;
         }
 
-        // Create diff file
         ProcessStartInfo gitDiffProcess = new ProcessStartInfo
         {
             FileName = "git",
@@ -139,12 +144,7 @@ class Changelog
         }
         gitDiffProcessInstance.WaitForExit();
 
-        File.WriteAllText(
-            Path.Combine(repository, "diff.txt"),
-            gitDiffOutput
-        );
-
-        diff = diff + "\n" + File.ReadAllText(Path.Combine(repository, "diff.txt"));
+        diff += "\n" + gitDiffOutput;
     }
 
     private bool CreateInfo()
@@ -154,14 +154,14 @@ class Changelog
             return false;
         }
 
-        string releaseInfoPath = Path.Combine(repository!, "release-info.yml");
+        string releaseInfoPath = Path.Combine(repository, "release-info", "release-info.yml");
         if (File.Exists(releaseInfoPath))
         {
             releaseInfo = File.ReadAllText(releaseInfoPath);
             return true;
         }
 
-        ConsoleError("release-info.yml not found.");
+        ConsoleError("release-info/release-info.yml not found.");
         return false;
     }
 
@@ -199,15 +199,20 @@ class Changelog
         var ollamaService = new OllamaService();
         string antwort = await ollamaService.GenerateAsync(fullPrompt);
         // Console.WriteLine($"Ollama response: {antwort}");
+        string changelogPath = Path.Combine(repository!, "release-info", "changelog.md");
         File.WriteAllText(
-            Path.Combine(repository!, "changelog.md"),
+            changelogPath,
             antwort
         );
+        if (generateHtml)
+        {
+            string htmlPath = new WebsiteService().ConvertMarkdownToHtml(
+                changelogPath);
+            Console.WriteLine($"Changelog HTML created successfully at {htmlPath}");
+        }
         
         Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine($"Changelog created successfully at {Path.Combine(repository!,"changelog.md")}");
+        Console.WriteLine($"Changelog created successfully at {changelogPath}");
         Console.ResetColor();
-
-        File.Delete(Path.Combine(repository!,"diff.txt"));
     }
 }
