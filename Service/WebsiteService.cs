@@ -1,12 +1,12 @@
 namespace DevCli.Service;
 
 using Markdig;
+using Ganss.Xss;
 
 public class WebsiteService
 {
     private static readonly MarkdownPipeline Pipeline = new MarkdownPipelineBuilder()
         .UseAdvancedExtensions()
-        .DisableHtml()
         .Build();
 
     public string ConvertMarkdownToHtml(string markdownFilePath)
@@ -22,7 +22,9 @@ public class WebsiteService
         }
 
         string markdown = File.ReadAllText(sourcePath);
-        string body = Markdown.ToHtml(markdown, Pipeline);
+        var sanitizer = new HtmlSanitizer();
+        sanitizer.AllowedAttributes.Add("class");
+        string body = sanitizer.Sanitize(Markdown.ToHtml(markdown, Pipeline));
         string html = $"""
             <!DOCTYPE html>
             <html lang="en">
