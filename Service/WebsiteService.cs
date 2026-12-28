@@ -24,19 +24,7 @@ public class WebsiteService
         string markdown = File.ReadAllText(sourcePath);
         var sanitizer = new HtmlSanitizer();
         sanitizer.AllowedAttributes.Add("class");
-        string body = sanitizer.Sanitize(Markdown.ToHtml(markdown, Pipeline));
-        string html = $"""
-            <!DOCTYPE html>
-            <html lang="en">
-            <head>
-              <meta charset="utf-8">
-              <title>Changelog</title>
-            </head>
-            <body>
-            {body}
-            </body>
-            </html>
-            """;
+        string html = sanitizer.Sanitize(Markdown.ToHtml(markdown, Pipeline));
 
         string temporaryPath = Path.Combine(Path.GetDirectoryName(outputPath)!, $".{Guid.NewGuid():N}.tmp");
         try
